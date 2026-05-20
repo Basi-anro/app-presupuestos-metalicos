@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="cloud-upload-outline" aria-hidden="true"></ion-icon>
+        Subir plano
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+
+    <ng-container *ngIf="estado === 'inicial' && proyecto">
+      <p class="intro">
+        Sube el archivo <strong>.dxf</strong> exportado desde tu CAD.
+        Lo analizaremos para que clasifiques las geometrías y se rellenen
+        las mediciones automáticamente.
+      </p>
+
+      <label
+        class="dropzone"
+        [class.dropzone--activa]="arrastrando"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)">
+        <input
+          type="file"
+          accept=".dxf"
+          hidden
+          (change)="onFileChange($event)">
+        <ion-icon
+          name="cloud-upload-outline"
+          class="dropzone__icon"
+          aria-hidden="true">
+        </ion-icon>
+        <p class="dropzone__texto dropzone__texto--desktop">
+          Arrastra tu archivo <strong>.dxf</strong> aquí
+          <br>o haz clic para seleccionarlo
+        </p>
+        <p class="dropzone__texto dropzone__texto--mobile">
+          Toca para seleccionar un <strong>.dxf</strong>
+        </p>
+      </label>
+
+      <div class="alternativa">
+        <ion-button fill="outline" color="medium" (click)="irAMedicionesManual()">
+          <ion-icon name="document-attach-outline" slot="start"></ion-icon>
+          Introducir mediciones manualmente
+        </ion-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="estado === 'procesando'">
+      <div class="estado">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p class="estado__texto">Procesando el archivo DXF…</p>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="estado === 'error'">
+      <div class="estado estado--error">
+        <ion-icon name="alert-circle-outline" class="estado__icon" aria-hidden="true"></ion-icon>
+        <p class="estado__texto">{{ errorMensaje }}</p>
+        <ion-button color="primary" (click)="reintentar()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Intentar otro archivo
+        </ion-button>
+      </div>
+    </ng-container>
+
+  </div>
+</ion-content>

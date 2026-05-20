@@ -1,0 +1,292 @@
+.toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon { font-size: 22px; }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+  color: rgba(255, 255, 255, 0.45);
+  gap: 20px;
+}
+
+.empty-state__icon {
+  font-size: 96px;
+  opacity: 0.20;
+}
+
+.empty-state__text {
+  font-size: 16px;
+  margin: 0;
+  max-width: 360px;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+/* ── Resumen ──────────────────────────────────────────────── */
+
+.resumen {
+  margin: 0 0 14px;
+  animation: fadeInUp 0.45s ease both;
+}
+
+.resumen__nombre {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.resumen__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.50);
+  margin-bottom: 20px;
+
+  strong { color: rgba(255, 255, 255, 0.80); }
+}
+
+/* ── KPIs ─────────────────────────────────────────────────── */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.kpi {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: fadeInScale 0.45s ease both;
+
+  &:nth-child(1) { animation-delay: 0.10s; }
+  &:nth-child(2) { animation-delay: 0.18s; }
+  &:nth-child(3) { animation-delay: 0.26s; }
+  &:nth-child(4) { animation-delay: 0.34s; }
+}
+
+/* Total Contrata — destacado en dorado */
+.kpi--principal {
+  background: var(--color-glass-gold-bg);
+  border: 1px solid var(--color-glass-gold-border);
+  border-left: 3px solid var(--color-gold);
+  box-shadow: 0 6px 28px rgba(var(--color-gold-rgb), 0.20);
+  grid-column: span 2;
+}
+
+.kpi--principal .kpi__label {
+  color: rgba(var(--color-gold-rgb), 0.75);
+}
+
+.kpi--principal .kpi__valor {
+  color: var(--color-gold);
+  text-shadow: 0 0 18px rgba(var(--color-gold-rgb), 0.55);
+}
+
+.kpi__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.kpi__valor {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kpi--principal .kpi__valor {
+  font-size: 28px;
+}
+
+/* ── Detalle capítulos ────────────────────────────────────── */
+
+.detalle {
+  margin: 0 0 14px;
+  animation: fadeInUp 0.45s ease both 0.12s;
+}
+
+.detalle__titulo {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.detalle__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.80);
+
+  th, td {
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  thead th {
+    font-weight: 600;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.40);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tfoot td { padding-top: 10px; }
+
+  .row--total td {
+    font-weight: 600;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  .row--contrata td {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--color-gold);
+    border-top: 2px solid rgba(var(--color-gold-rgb), 0.45);
+    text-shadow: 0 0 12px rgba(var(--color-gold-rgb), 0.40);
+  }
+}
+
+.detalle__tabla .num { font-size: 16px; }
+
+/* ── Acordeones de capítulos ──────────────────────────────── */
+
+.detalle ion-accordion {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.capitulo-codigo {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.capitulo-nombre {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.capitulo-total {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.90);
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.capitulo-lineas {
+  padding: 0 8px 8px;
+  overflow-x: auto;
+}
+
+.lineas__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: middle;
+  }
+
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.04em;
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .col-codigo {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.40);
+    white-space: nowrap;
+  }
+}
+
+.linea--cero {
+  opacity: 0.35;
+}
+
+/* ── Acciones ─────────────────────────────────────────────── */
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 0 24px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 575px) {
+  .resumen__nombre { font-size: 18px; }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .kpi { padding: 12px; }
+
+  .kpi__valor { font-size: 18px; }
+
+  .kpi--principal .kpi__valor { font-size: 22px; }
+
+  .detalle__tabla {
+    font-size: 13px;
+
+    th, td { padding: 10px 6px; }
+
+    .col-codigo { display: none; }
+
+    .num { font-size: 14px; }
+
+    tfoot td { padding-top: 12px; }
+
+    .row--contrata td { font-size: 18px; }
+  }
+
+  .acciones {
+    flex-direction: column;
+    align-items: stretch;
+
+    ion-button { width: 100%; }
+  }
+}

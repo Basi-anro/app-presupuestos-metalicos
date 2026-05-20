@@ -1,0 +1,363 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* ==========================================================================
+   Clases globales del proyecto
+   ========================================================================== */
+
+/**
+ * Breakpoints:
+ *   móvil   < 576 px
+ *   tablet  576 – 992 px
+ *   desktop ≥ 992 px
+ */
+
+.content-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+@media (max-width: 991px) {
+  .content-container {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 575px) {
+  .content-container {
+    max-width: 100%;
+    padding: 8px;
+  }
+
+  ion-card {
+    margin: 8px 4px;
+    border-radius: 6px;
+  }
+
+  ion-card-title {
+    font-size: 16px;
+  }
+}
+
+ion-card-title {
+  font-weight: 600;
+}
+
+/* El icono del toolbar siempre debe verse; el texto puede truncar. */
+.toolbar-title {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Fondo global oscuro — gradiente sobre ion-app, sin position:fixed externo
+   ========================================================================== */
+
+html,
+body {
+  background: #060D1A;
+  min-height: 100vh;
+}
+
+ion-app {
+  background: radial-gradient(ellipse at 20% 30%, #0B2545 0%, #060D1A 70%) !important;
+  background-attachment: fixed !important;
+}
+
+ion-page {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+/* Orbs decorativos via pseudo-elementos — sin div externo ni stacking conflict */
+ion-page::before {
+  content: '';
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(45, 125, 210, 0.22) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -120px;
+  left: -120px;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 22s ease-in-out infinite;
+}
+
+ion-page::after {
+  content: '';
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.14) 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: -80px;
+  right: -80px;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 28s ease-in-out infinite reverse;
+}
+
+ion-header {
+  position: relative;
+  z-index: 10;
+}
+
+ion-content {
+  --background: transparent;
+  position: relative;
+  z-index: 5;
+}
+
+ion-fab {
+  z-index: 999 !important;
+}
+
+/* ==========================================================================
+   Ionic component overrides — glass theme
+   ========================================================================== */
+
+ion-toolbar {
+  --background:    rgba(6, 13, 26, 0.90);
+  --border-color:  rgba(255, 255, 255, 0.09);
+  --color:         #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+ion-card {
+  --background:    rgba(11, 37, 69, 0.75);
+  background:      rgba(11, 37, 69, 0.75);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40) !important;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+ion-card-title {
+  color: #ffffff !important;
+}
+
+ion-card-subtitle {
+  color: rgba(255, 255, 255, 0.55) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+ion-item {
+  --background:            transparent;
+  --background-activated:  rgba(255, 255, 255, 0.04);
+  --background-focused:    rgba(255, 255, 255, 0.04);
+  --border-color:          rgba(255, 255, 255, 0.08);
+  --color:                 rgba(255, 255, 255, 0.85);
+  --highlight-color-valid: var(--color-accent);
+}
+
+ion-label {
+  --color: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+ion-input {
+  --color:             #ffffff;
+  --placeholder-color: rgba(255, 255, 255, 0.30);
+  --highlight-color:   var(--color-accent);
+}
+
+ion-select {
+  --color:             rgba(255, 255, 255, 0.85);
+  --placeholder-color: rgba(255, 255, 255, 0.30);
+}
+
+ion-toggle {
+  --track-background:         rgba(255, 255, 255, 0.15);
+  --track-background-checked: var(--color-accent);
+}
+
+ion-chip {
+  --background: rgba(255, 255, 255, 0.10);
+  --color:      rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+ion-note {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+ion-spinner {
+  color: var(--color-accent);
+}
+
+ion-accordion {
+  background: transparent !important;
+}
+
+ion-accordion > ion-item[slot="header"] {
+  --background:       rgba(255, 255, 255, 0.05);
+  --background-hover: rgba(255, 255, 255, 0.09);
+  --border-radius:    8px;
+}
+
+ion-list {
+  background: transparent !important;
+  --ion-item-background: transparent;
+}
+
+ion-fab-button {
+  --background: var(--color-accent) !important;
+  --background-activated: #2568b0 !important;
+  --color: #ffffff !important;
+  position: relative;
+  z-index: 999;
+  box-shadow: 0 6px 24px rgba(45, 125, 210, 0.50) !important;
+}
+
+ion-toast {
+  --background:     rgba(6, 13, 26, 0.92);
+  --color:          #ffffff;
+  --border-radius:  10px;
+  --border-color:   rgba(255, 255, 255, 0.12);
+  --border-style:   solid;
+  --border-width:   1px;
+  backdrop-filter:  blur(12px);
+}
+
+/* ==========================================================================
+   Glass card classes
+   ========================================================================== */
+
+.glass-card {
+  background:           rgba(11, 37, 69, 0.75) !important;
+  backdrop-filter:      blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border:               1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius:        16px !important;
+  box-shadow:           0 8px 32px rgba(0, 0, 0, 0.40) !important;
+}
+
+.glass-card--gold {
+  background:           rgba(30, 20, 5, 0.78) !important;
+  backdrop-filter:      blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border:               1px solid rgba(201, 168, 76, 0.35) !important;
+  border-left:          3px solid rgba(201, 168, 76, 0.70) !important;
+  border-radius:        16px !important;
+  box-shadow:           0 8px 32px rgba(0, 0, 0, 0.40), 0 0 20px rgba(201, 168, 76, 0.10) !important;
+}
+
+/* ==========================================================================
+   Keyframe animations
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(45, 125, 210, 0.35); }
+  50%       { box-shadow: 0 0 28px rgba(45, 125, 210, 0.75); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(28px, -36px) scale(1.04); }
+  66%       { transform: translate(-18px, 18px) scale(0.97); }
+}
+
+/* ==========================================================================
+   Scrollbar global
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 125, 210, 0.4) transparent;
+}
+
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: rgba(45, 125, 210, 0.4); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ==========================================================================
+   Transiciones de ruta Ionic — deshabilitar blur y animaciones CSS propias
+   ========================================================================== */
+
+ion-router-outlet + .ion-page-invisible,
+ion-router-outlet + .ion-page-hidden,
+.ion-page.ion-page-inactive {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.ion-page-invisible * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ==========================================================================
+   will-change para optimizar las animaciones de entrada
+   ========================================================================== */
+
+.proyecto-card,
+.glass-card,
+.glass-card--gold,
+ion-accordion {
+  will-change: transform, opacity;
+}
+

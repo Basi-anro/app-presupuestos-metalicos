@@ -1,0 +1,120 @@
+.toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon { font-size: 22px; }
+}
+
+.intro {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 48px 24px;
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  min-height: 220px;
+  animation: fadeInScale 0.45s ease both 0.1s;
+
+  &:hover {
+    border-color: var(--color-accent);
+    background: rgba(45, 125, 210, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 18px rgba(45, 125, 210, 0.30);
+
+    .dropzone__icon {
+      transform: translateY(-4px);
+      opacity: 0.9;
+      filter: drop-shadow(0 0 10px rgba(45, 125, 210, 0.60));
+    }
+  }
+}
+
+.dropzone--activa {
+  border-color: var(--color-accent);
+  background: rgba(45, 125, 210, 0.10);
+  color: rgba(255, 255, 255, 0.90);
+  animation: glowPulse 1.2s ease infinite;
+}
+
+.dropzone__icon {
+  font-size: 64px;
+  opacity: 0.65;
+  transition: transform 0.25s ease, opacity 0.2s ease, filter 0.2s ease;
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 6px rgba(45, 125, 210, 0.35));
+}
+
+.dropzone__texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.alternativa {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  animation: fadeInUp 0.4s ease both 0.2s;
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  min-height: 60vh;
+  color: rgba(255, 255, 255, 0.55);
+  animation: fadeInScale 0.4s ease both;
+}
+
+.estado__texto {
+  margin: 0;
+  font-size: 16px;
+  max-width: 360px;
+}
+
+.estado__icon {
+  font-size: 64px;
+  opacity: 0.5;
+}
+
+.estado--error .estado__icon {
+  color: var(--ion-color-danger);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 8px rgba(231, 111, 81, 0.45));
+}
+
+.dropzone__texto--mobile { display: none; }
+
+@media (max-width: 575px) {
+  .dropzone {
+    padding: 24px 16px;
+    min-height: 200px;
+    gap: 12px;
+  }
+
+  .dropzone__icon { font-size: 48px; }
+
+  .dropzone__texto--desktop { display: none; }
+  .dropzone__texto--mobile  { display: block; }
+}

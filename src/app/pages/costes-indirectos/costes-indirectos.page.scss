@@ -1,0 +1,287 @@
+.toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon { font-size: 22px; }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+  color: rgba(255, 255, 255, 0.45);
+  gap: 20px;
+}
+
+.empty-state__icon {
+  font-size: 96px;
+  opacity: 0.20;
+}
+
+.empty-state__text {
+  font-size: 16px;
+  margin: 0;
+  max-width: 320px;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+/* ── Cabecera datos generales ─────────────────────────────── */
+
+.datos-generales {
+  margin: 0 0 14px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.datos-generales__nombre {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.datos-generales__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.50);
+
+  strong { color: rgba(255, 255, 255, 0.80); }
+}
+
+/* ── Accordion sections ───────────────────────────────────── */
+
+ion-accordion-group {
+  display: block;
+  margin-bottom: 14px;
+}
+
+ion-accordion {
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: fadeInUp 0.4s ease both;
+
+  &:nth-child(1) { animation-delay: 0.05s; }
+  &:nth-child(2) { animation-delay: 0.10s; }
+  &:nth-child(3) { animation-delay: 0.15s; }
+  &:nth-child(4) { animation-delay: 0.20s; }
+  &:nth-child(5) { animation-delay: 0.25s; }
+}
+
+.seccion__total {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.40);
+  margin: 4px 0 0;
+}
+
+.seccion__contenido {
+  padding: 8px 12px 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── Tabla CI (desktop) ───────────────────────────────────── */
+
+.ci-tabla-wrap {
+  overflow-x: auto;
+}
+
+.ci-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.80);
+
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: middle;
+  }
+
+  thead th {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.40);
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  tfoot td {
+    font-weight: 600;
+    border-top: 2px solid rgba(255, 255, 255, 0.14);
+    border-bottom: none;
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  .col-concepto { min-width: 140px; }
+
+  .col-num {
+    text-align: right;
+    white-space: nowrap;
+
+    input {
+      width: 80px;
+      padding: 4px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      text-align: right;
+      font: inherit;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+
+      &:disabled {
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(255, 255, 255, 0.30);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 2px rgba(45, 125, 210, 0.25);
+      }
+    }
+
+    .unidad {
+      margin-left: 4px;
+      color: rgba(255, 255, 255, 0.40);
+    }
+  }
+
+  .col-toggle {
+    width: 60px;
+    text-align: center;
+  }
+
+  .row--inactivo { opacity: 0.45; }
+
+  .total { font-weight: 600; }
+}
+
+/* ── Totales (gold glass) ─────────────────────────────────── */
+
+.totales {
+  margin: 0 0 14px;
+  animation: fadeInScale 0.45s ease both 0.1s;
+}
+
+.totales__titulo {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(var(--color-gold-rgb), 0.90);
+}
+
+.totales__fila {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  &:last-of-type { border-bottom: none; }
+}
+
+.totales__nota {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.40);
+  line-height: 1.4;
+}
+
+/* ── Acciones ─────────────────────────────────────────────── */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 0 24px;
+}
+
+/* ── Vista cards (móvil) — oculta por defecto ─────────────── */
+
+.ci-vista-mobile { display: none; }
+
+@media (max-width: 575px) {
+  .ci-vista-desktop { display: none; }
+  .ci-vista-mobile  { display: block; }
+
+  .ci-card {
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+  }
+
+  .ci-card--inactivo { opacity: 0.45; }
+
+  .ci-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .ci-card__campos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.40);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      font: inherit;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+
+      &:disabled {
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(255, 255, 255, 0.30);
+      }
+    }
+  }
+
+  .ci-card__total {
+    text-align: right;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .ci-card--subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 14px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    ion-button { width: 100%; }
+  }
+}

@@ -1,0 +1,113 @@
+/*
+ * Paleta corporativa Anrotech — azul naval de construcción metálica.
+ * Aplica a modo claro y se repite en @media (prefers-color-scheme: dark)
+ * para mantener la identidad de marca en ambos modos. Los backgrounds
+ * neutros (page, card, toolbar) los sigue aportando dark.system.css.
+ *
+ * Ionic 8: las variables deben ir en :root, no en body. Los -rgb son
+ * coma-separados sin paréntesis, como pide la especificación.
+ */
+
+:root {
+  /* ── Glassmorphism design system ─────────────────────────────────────── */
+  --color-accent:            #2D7DD2;
+  --color-gold:              #C9A84C;
+  --color-gold-rgb:          201, 168, 76;
+  --color-bg-dark:           #060D1A;
+  --color-bg-mid:            #0B2545;
+  --color-glass-bg:          rgba(11, 37, 69, 0.65);
+  --color-glass-border:      rgba(255, 255, 255, 0.14);
+  --color-glass-gold-bg:     rgba(30, 20, 5, 0.72);
+  --color-glass-gold-border: rgba(201, 168, 76, 0.35);
+  --color-glass-blur:        14px;
+
+  --ion-color-primary: #0B2545;
+  --ion-color-primary-rgb: 11, 37, 69;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #081A33;
+  --ion-color-primary-tint: #13346B;
+
+  --ion-color-secondary: #1D7874;
+  --ion-color-secondary-rgb: 29, 120, 116;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #1A6C68;
+  --ion-color-secondary-tint: #348682;
+
+  --ion-color-success: #2A9D8F;
+  --ion-color-success-rgb: 42, 157, 143;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #258A7E;
+  --ion-color-success-tint: #3FA79A;
+
+  --ion-color-warning: #E9C46A;
+  --ion-color-warning-rgb: 233, 196, 106;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #CDAC5D;
+  --ion-color-warning-tint: #EBCA79;
+
+  --ion-color-danger: #E76F51;
+  --ion-color-danger-rgb: 231, 111, 81;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #CB6247;
+  --ion-color-danger-tint: #E97D62;
+
+  --ion-color-medium: #6C757D;
+  --ion-color-medium-rgb: 108, 117, 125;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5F676E;
+  --ion-color-medium-tint: #7B838A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* En modo oscuro el azul naval queda invisible: usamos un azul medio
+       más luminoso (derivado del tint claro) para mantener contraste AA. */
+    --ion-color-primary: #2F5AA0;
+    --ion-color-primary-rgb: 47, 90, 160;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #29508D;
+    --ion-color-primary-tint: #5475B0;
+
+    --ion-color-secondary: #1D7874;
+    --ion-color-secondary-rgb: 29, 120, 116;
+    --ion-color-secondary-contrast: #ffffff;
+    --ion-color-secondary-contrast-rgb: 255, 255, 255;
+    --ion-color-secondary-shade: #1A6C68;
+    --ion-color-secondary-tint: #348682;
+
+    --ion-color-success: #2A9D8F;
+    --ion-color-success-rgb: 42, 157, 143;
+    --ion-color-success-contrast: #ffffff;
+    --ion-color-success-contrast-rgb: 255, 255, 255;
+    --ion-color-success-shade: #258A7E;
+    --ion-color-success-tint: #3FA79A;
+
+    --ion-color-warning: #E9C46A;
+    --ion-color-warning-rgb: 233, 196, 106;
+    --ion-color-warning-contrast: #000000;
+    --ion-color-warning-contrast-rgb: 0, 0, 0;
+    --ion-color-warning-shade: #CDAC5D;
+    --ion-color-warning-tint: #EBCA79;
+
+    --ion-color-danger: #E76F51;
+    --ion-color-danger-rgb: 231, 111, 81;
+    --ion-color-danger-contrast: #ffffff;
+    --ion-color-danger-contrast-rgb: 255, 255, 255;
+    --ion-color-danger-shade: #CB6247;
+    --ion-color-danger-tint: #E97D62;
+
+    --ion-color-medium: #6C757D;
+    --ion-color-medium-rgb: 108, 117, 125;
+    --ion-color-medium-contrast: #ffffff;
+    --ion-color-medium-contrast-rgb: 255, 255, 255;
+    --ion-color-medium-shade: #5F676E;
+    --ion-color-medium-tint: #7B838A;
+  }
+}

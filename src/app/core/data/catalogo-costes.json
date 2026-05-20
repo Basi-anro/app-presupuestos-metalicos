@@ -1,0 +1,75 @@
+{
+  "coeficienteK_cimentacion": 1.12,
+  "coeficienteK_estructura": 1.12,
+  "coeficienteK_resto": 1.12,
+  "ggbi_porcentaje": 0.19,
+  "imprevistos_porcentaje": 0.05,
+  "horasIngenieria_porcentaje": 0.05,
+  "partidas": [
+    { "codigo": "01.01", "capitulo": "C01", "unidad": "UD", "descripcion": "Desmontaje marquesinas",                              "costeUnitario": 80,       "coeficienteK": "cimentacion" },
+    { "codigo": "01.02", "capitulo": "C01", "unidad": "M2", "descripcion": "Demolición aglomerado asfáltico (10cms)",             "costeUnitario": 7,        "coeficienteK": "cimentacion" },
+    { "codigo": "01.03", "capitulo": "C01", "unidad": "M3", "descripcion": "Desbroce y limpieza",                                 "costeUnitario": 6.5,      "coeficienteK": "cimentacion" },
+    { "codigo": "01.04", "capitulo": "C01", "unidad": "M3", "descripcion": "Excavación desmonte a cielo abierto",                 "costeUnitario": 8.5,      "coeficienteK": "cimentacion" },
+    { "codigo": "01.05", "capitulo": "C01", "unidad": "M3", "descripcion": "Transporte a vertedero",                              "costeUnitario": 9,        "coeficienteK": "cimentacion" },
+    { "codigo": "01.06", "capitulo": "C01", "unidad": "M3", "descripcion": "Excavación Zapatas",                                  "costeUnitario": 27,       "coeficienteK": "cimentacion" },
+    { "codigo": "01.07", "capitulo": "C01", "unidad": "M3", "descripcion": "Hormigón de limpieza",                                "costeUnitario": 88,       "coeficienteK": "cimentacion" },
+    { "codigo": "01.08", "capitulo": "C01", "unidad": "M3", "descripcion": "Hormigón armado en Zapatas",                          "costeUnitario": 525,      "coeficienteK": "cimentacion" },
+    { "codigo": "01.09", "capitulo": "C01", "unidad": "M3", "descripcion": "Transporte y Gestión Residuos",                       "costeUnitario": 16,       "coeficienteK": "cimentacion" },
+    { "codigo": "01.10", "capitulo": "C01", "unidad": "M3", "descripcion": "Gestión residuos asfalto",                            "costeUnitario": 40.8,     "coeficienteK": "cimentacion" },
+    { "codigo": "01.11", "capitulo": "C01", "unidad": "UD", "descripcion": "Remate y rellenos base pilar",                        "costeUnitario": 45.1,     "coeficienteK": "cimentacion" },
+
+    { "codigo": "02.01", "capitulo": "C02", "unidad": "UD", "descripcion": "Plantilla",                                           "costeUnitario": 89.84,    "coeficienteK": "estructura" },
+    { "codigo": "02.02", "capitulo": "C02", "unidad": "UD", "descripcion": "Mortero",                                             "costeUnitario": 31.35,    "coeficienteK": "estructura" },
+    { "codigo": "02.03", "capitulo": "C02", "unidad": "KG", "descripcion": "Acero en Pilares y vigas (C4H+R30)",                  "costeUnitario": 2.882,    "coeficienteK": "estructura" },
+    { "codigo": "02.04", "capitulo": "C02", "unidad": "KG", "descripcion": "Acero en Pilares y vigas (C4H+R45)",                  "costeUnitario": 3.231,    "coeficienteK": "estructura" },
+    { "codigo": "02.05", "capitulo": "C02", "unidad": "UD", "descripcion": "Escalera (Galva)",                                    "costeUnitario": 9664.16,  "coeficienteK": "estructura" },
+    { "codigo": "02.06", "capitulo": "C02", "unidad": "ML", "descripcion": "Barandilla para escalera",                            "costeUnitario": 212.1,    "coeficienteK": "estructura" },
+    { "codigo": "02.07", "capitulo": "C02", "unidad": "KG", "descripcion": "Incremento por gálibo",                               "costeUnitario": 3.47,     "coeficienteK": "estructura" },
+
+    { "codigo": "03.01", "capitulo": "C03", "unidad": "M2", "descripcion": "Suministro Losa de Forjado",                          "costeUnitario": 42,       "coeficienteK": "resto" },
+    { "codigo": "03.02", "capitulo": "C03", "unidad": "M2", "descripcion": "Montaje Losa de Forjado",                             "costeUnitario": 16.23,    "coeficienteK": "resto" },
+    { "codigo": "03.03", "capitulo": "C03", "unidad": "M2", "descripcion": "Sellado Losa de Forjado",                             "costeUnitario": 8.5,      "coeficienteK": "resto" },
+    { "codigo": "03.04", "capitulo": "C03", "unidad": "M2", "descripcion": "Suministro Losa fachada",                             "costeUnitario": 91.5,     "coeficienteK": "resto" },
+    { "codigo": "03.05", "capitulo": "C03", "unidad": "M2", "descripcion": "Montaje Losa fachada",                                "costeUnitario": 46.46,    "coeficienteK": "resto" },
+    { "codigo": "03.06", "capitulo": "C03", "unidad": "ML", "descripcion": "Bionda",                                              "costeUnitario": 133.38,   "coeficienteK": "resto" },
+    { "codigo": "03.07", "capitulo": "C03", "unidad": "ML", "descripcion": "Canalón pisable tramex",                              "costeUnitario": 286.37,   "coeficienteK": "resto" },
+    { "codigo": "03.08", "capitulo": "C03", "unidad": "ML", "descripcion": "Vierteaguas canalizador pilares",                     "costeUnitario": 22.73,    "coeficienteK": "resto" },
+    { "codigo": "03.09", "capitulo": "C03", "unidad": "ML", "descripcion": "Junta de dilatación",                                 "costeUnitario": 137.01,   "coeficienteK": "resto" },
+
+    { "codigo": "04.01", "capitulo": "C04", "unidad": "ML", "descripcion": "Canalón Aluminio",                                    "costeUnitario": 124.94,   "coeficienteK": "resto" },
+    { "codigo": "04.02", "capitulo": "C04", "unidad": "ML", "descripcion": "Bajante PVC",                                         "costeUnitario": 85.12,    "coeficienteK": "resto" },
+
+    { "codigo": "05.01", "capitulo": "C05", "unidad": "M2", "descripcion": "Instalación eléctrica + iluminación",                 "costeUnitario": 24,       "coeficienteK": "resto" },
+    { "codigo": "05.02", "capitulo": "C05", "unidad": "M2", "descripcion": "PCI Básico",                                          "costeUnitario": 12,       "coeficienteK": "resto" },
+    { "codigo": "05.03", "capitulo": "C05", "unidad": "M2", "descripcion": "Fontanería",                                          "costeUnitario": 0.3,      "coeficienteK": "resto" },
+    { "codigo": "05.04", "capitulo": "C05", "unidad": "UD", "descripcion": "Baños, núcleos y aseos",                              "costeUnitario": 38373.29, "coeficienteK": "resto" },
+    { "codigo": "05.05", "capitulo": "C05", "unidad": "UD", "descripcion": "Centro Transformación 1.250kVA c/caseta",             "costeUnitario": 130000,   "coeficienteK": "resto" },
+    { "codigo": "05.06", "capitulo": "C05", "unidad": "UD", "descripcion": "Caseta transformadores",                              "costeUnitario": 0,        "coeficienteK": "resto" },
+    { "codigo": "05.07", "capitulo": "C05", "unidad": "M2", "descripcion": "CCTV + Rack",                                         "costeUnitario": 1.5,      "coeficienteK": "resto" },
+    { "codigo": "05.08", "capitulo": "C05", "unidad": "UD", "descripcion": "Pararrayos",                                          "costeUnitario": 7000,     "coeficienteK": "resto" },
+
+    { "codigo": "06.01", "capitulo": "C06", "unidad": "M2", "descripcion": "Señalización y pintura",                              "costeUnitario": 3.5,      "coeficienteK": "resto" },
+
+    { "codigo": "07.01", "capitulo": "C07", "unidad": "M2", "descripcion": "Reposición servicios y canalizaciones",               "costeUnitario": 15,       "coeficienteK": "resto" },
+    { "codigo": "07.02", "capitulo": "C07", "unidad": "M2", "descripcion": "Saneamiento y drenaje parcela",                       "costeUnitario": 4,        "coeficienteK": "resto" },
+    { "codigo": "07.03", "capitulo": "C07", "unidad": "UD", "descripcion": "Foso ascensor",                                       "costeUnitario": 1800,     "coeficienteK": "resto" },
+
+    { "codigo": "08.01", "capitulo": "C08", "unidad": "M2", "descripcion": "Asfaltado Planta Completa (6CM)",                     "costeUnitario": 13.2,     "coeficienteK": "resto" },
+    { "codigo": "08.02", "capitulo": "C08", "unidad": "M2", "descripcion": "Marquesinas longitudinales sup/inf",                  "costeUnitario": 3.231,    "coeficienteK": "resto" },
+    { "codigo": "08.03", "capitulo": "C08", "unidad": "M2", "descripcion": "Marquesinas Planta Primera estándar",                 "costeUnitario": 3.231,    "coeficienteK": "resto" },
+
+    { "codigo": "09.01", "capitulo": "C09", "unidad": "UD", "descripcion": "Ascensor 2 paradas",                                  "costeUnitario": 22000,    "coeficienteK": "resto" },
+    { "codigo": "09.02", "capitulo": "C09", "unidad": "M2", "descripcion": "Panel sandwich/cerramiento",                          "costeUnitario": 45,       "coeficienteK": "resto" },
+    { "codigo": "09.03", "capitulo": "C09", "unidad": "KG", "descripcion": "Estructura ascensor",                                 "costeUnitario": 6,        "coeficienteK": "estructura" },
+
+    { "codigo": "10.01", "capitulo": "C10", "unidad": "%",  "descripcion": "Contingencias (acometidas, etc)",                    "costeUnitario": 0.01,     "coeficienteK": "resto" },
+
+    { "codigo": "11.01", "capitulo": "C11", "unidad": "UD", "descripcion": "Redacción Proyecto + CSS + DEO",                      "costeUnitario": 50000,    "coeficienteK": "resto" },
+    { "codigo": "11.02", "capitulo": "C11", "unidad": "UD", "descripcion": "Estudio Geotécnico",                                  "costeUnitario": 4500,     "coeficienteK": "resto" },
+    { "codigo": "11.03", "capitulo": "C11", "unidad": "UD", "descripcion": "Levantamiento Topográfico",                           "costeUnitario": 3120,     "coeficienteK": "resto" },
+    { "codigo": "11.04", "capitulo": "C11", "unidad": "%",  "descripcion": "Seguridad y Salud",                                   "costeUnitario": 0.015,    "coeficienteK": "resto" },
+    { "codigo": "11.05", "capitulo": "C11", "unidad": "%",  "descripcion": "Gestión de Residuos",                                 "costeUnitario": 0.01,     "coeficienteK": "resto" },
+    { "codigo": "11.06", "capitulo": "C11", "unidad": "%",  "descripcion": "Faseados y operatividad",                             "costeUnitario": 0.02,     "coeficienteK": "resto" },
+    { "codigo": "11.07", "capitulo": "C11", "unidad": "%",  "descripcion": "Horas Ingeniería",                                    "costeUnitario": 0.05,     "coeficienteK": "resto" }
+  ]
+}

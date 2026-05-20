@@ -1,0 +1,121 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="add-circle-outline" aria-hidden="true"></ion-icon>
+        Nuevo proyecto
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+    <form [formGroup]="form" (ngSubmit)="continuar()">
+      <ion-card class="form-card">
+        <ion-card-header class="form-card__header">
+          <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+          <ion-card-title>Datos generales</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-input
+                label="Nombre del proyecto"
+                labelPlacement="stacked"
+                formControlName="nombre"
+                placeholder="p. ej. Aparcamiento Segovia"
+                autocomplete="off">
+              </ion-input>
+            </ion-item>
+            <ion-note color="danger" class="error" *ngIf="nombre.touched && nombre.invalid">
+              <ng-container *ngIf="nombre.errors?.['required']">El nombre es obligatorio.</ng-container>
+              <ng-container *ngIf="nombre.errors?.['minlength']">Mínimo 3 caracteres.</ng-container>
+            </ion-note>
+
+            <ion-item>
+              <ion-input
+                label="Cliente"
+                labelPlacement="stacked"
+                formControlName="cliente"
+                autocomplete="off">
+              </ion-input>
+            </ion-item>
+            <ion-note color="danger" class="error" *ngIf="cliente.touched && cliente.invalid">
+              El cliente es obligatorio.
+            </ion-note>
+
+            <ion-item>
+              <ion-label>Fecha</ion-label>
+              <ion-datetime-button datetime="fechaPicker" slot="end"></ion-datetime-button>
+              <ion-modal [keepContentsMounted]="true">
+                <ng-template>
+                  <ion-datetime
+                    id="fechaPicker"
+                    presentation="date"
+                    formControlName="fecha">
+                  </ion-datetime>
+                </ng-template>
+              </ion-modal>
+            </ion-item>
+            <ion-note color="danger" class="error" *ngIf="fecha.touched && fecha.invalid">
+              La fecha es obligatoria.
+            </ion-note>
+
+            <ion-item>
+              <ion-select
+                label="Tipo de ambiente (corrosión)"
+                labelPlacement="stacked"
+                formControlName="tipoAmbiente"
+                interface="popover">
+                <ion-select-option value="C1">C1 — Muy baja | Interiores con calefacción y atmósferas limpias</ion-select-option>
+                <ion-select-option value="C2">C2 — Baja | Atmósferas rurales o interiores sin calefacción</ion-select-option>
+                <ion-select-option value="C3">C3 — Media | Atmósferas urbanas/industriales, zonas costeras con baja salinidad</ion-select-option>
+                <ion-select-option value="C4H">C4H — Alta | Áreas industriales/costeras con moderada salinidad (aparcamientos)</ion-select-option>
+                <ion-select-option value="C5-I">C5-I — Muy alta industrial | Elevada humedad y atmósfera agresiva</ion-select-option>
+                <ion-select-option value="C5-M">C5-M — Muy alta marítima | Zonas costeras con elevada salinidad</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item>
+              <ion-select
+                label="Resistencia al fuego"
+                labelPlacement="stacked"
+                formControlName="resistenciaFuego"
+                interface="popover">
+                <ion-select-option value="R30">R30 — 30 minutos</ion-select-option>
+                <ion-select-option value="R45">R45 — 45 minutos</ion-select-option>
+                <ion-select-option value="R60">R60 — 60 minutos</ion-select-option>
+                <ion-select-option value="R90">R90 — 90 minutos</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-input
+                label="Plazo (meses)"
+                labelPlacement="stacked"
+                type="number"
+                min="1"
+                formControlName="plazoMeses">
+              </ion-input>
+            </ion-item>
+            <ion-note color="danger" class="error" *ngIf="plazoMeses.touched && plazoMeses.invalid">
+              <ng-container *ngIf="plazoMeses.errors?.['required']">El plazo es obligatorio.</ng-container>
+              <ng-container *ngIf="plazoMeses.errors?.['min']">Mínimo 1 mes.</ng-container>
+            </ion-note>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <div class="form-actions">
+        <ion-button type="submit" color="primary" [disabled]="form.invalid">
+          Continuar
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,106 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()" aria-label="Cancelar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="git-branch-outline" aria-hidden="true"></ion-icon>
+        Clasificar elementos
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+
+    <ng-container *ngIf="errorMensaje">
+      <div class="empty-state">
+        <ion-icon name="alert-circle-outline" class="empty-state__icon" aria-hidden="true"></ion-icon>
+        <p class="empty-state__text">{{ errorMensaje }}</p>
+        <ion-button (click)="cancelar()" color="primary">Volver al inicio</ion-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="!errorMensaje && proyecto">
+      <ion-card class="intro">
+        <ion-card-content>
+          <h2 class="intro__titulo">{{ proyecto.mediciones.nombre }}</h2>
+          <p class="intro__texto">
+            Hemos analizado el plano y detectado los siguientes elementos.
+            Revisa y confirma la clasificación antes de calcular el presupuesto.
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <div *ngIf="clasificacionesVisibles.length === 0" class="empty-state">
+        <p class="empty-state__text">
+          No se han detectado elementos clasificables en el plano.
+        </p>
+      </div>
+
+      <ion-card
+        *ngFor="let c of clasificacionesVisibles; let i = index"
+        class="grupo-card">
+        <ion-card-content>
+          <div class="grupo-card__header">
+            <ion-icon
+              [name]="iconoDeElemento(c.elementoSugerido)"
+              class="grupo-card__icono"
+              aria-hidden="true">
+            </ion-icon>
+            <div class="grupo-card__desc">
+              <p class="grupo-card__titulo">{{ c.grupo.descripcion }}</p>
+              <p class="grupo-card__capa">
+                Tipo: <strong>{{ c.grupo.tipo }}</strong> ·
+                Capa: <strong>{{ c.grupo.capa }}</strong>
+              </p>
+            </div>
+            <ion-badge [color]="colorDeConfianza(c.confianza)">
+              {{ c.confianza }}
+            </ion-badge>
+          </div>
+
+          <ion-list lines="none" class="grupo-card__form">
+            <ion-item>
+              <ion-label position="stacked">Asignar a</ion-label>
+              <ion-select
+                [value]="c.elementoSugerido"
+                (ionChange)="onElementoChange(c, $event.detail.value)"
+                interface="popover">
+                <ion-select-option
+                  *ngFor="let op of opcionesElemento"
+                  [value]="op.valor">
+                  {{ op.label }}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Medición</ion-label>
+              <ion-input
+                type="number"
+                [value]="c.medicionSugerida"
+                (ionInput)="onMedicionChange(c, $event.detail.value ?? 0)">
+              </ion-input>
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <div class="acciones">
+        <ion-button
+          expand="block"
+          color="primary"
+          size="large"
+          (click)="aplicar()">
+          Aplicar al presupuesto
+        </ion-button>
+      </div>
+    </ng-container>
+
+  </div>
+</ion-content>

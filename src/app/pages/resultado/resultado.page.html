@@ -1,0 +1,164 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="volverAMediciones()" aria-label="Volver a mediciones">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="calculator-outline" aria-hidden="true"></ion-icon>
+        Resultado
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+
+    <ng-container *ngIf="errorMensaje">
+      <div class="empty-state">
+        <ion-icon name="alert-circle-outline" class="empty-state__icon" aria-hidden="true"></ion-icon>
+        <p class="empty-state__text">{{ errorMensaje }}</p>
+        <ion-button (click)="volverAHome()" color="primary">
+          Volver al inicio
+        </ion-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="!errorMensaje && proyecto && presupuesto">
+      <ion-card class="resumen">
+        <ion-card-content>
+          <h1 class="resumen__nombre">{{ proyecto.mediciones.nombre }}</h1>
+          <div class="resumen__meta">
+            <span><strong>Cliente:</strong> {{ proyecto.mediciones.cliente }}</span>
+            <span><strong>Fecha:</strong> {{ proyecto.mediciones.fecha | date:'dd/MM/yyyy' }}</span>
+            <span><strong>Ambiente:</strong> {{ labelAmbiente }}</span>
+            <span><strong>Fuego:</strong> {{ proyecto.mediciones.resistenciaFuego }}</span>
+            <span><strong>Plazo:</strong> {{ proyecto.mediciones.plazoMeses }} meses</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi--principal">
+              <span class="kpi__label">Total Contrata</span>
+              <span class="kpi__valor">
+                {{ presupuesto.totalContrata | number:'1.2-2' }} €
+              </span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__label">Superficie total</span>
+              <span class="kpi__valor">
+                {{ superficieTotal | number:'1.0-0' }} m²
+              </span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__label">Plazas totales</span>
+              <span class="kpi__valor">
+                {{ plazasTotales | number:'1.0-0' }}
+              </span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__label">€/m²</span>
+              <span class="kpi__valor">
+                {{ presupuesto.euroPorM2 | number:'1.2-2' }} €
+              </span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="detalle">
+        <ion-card-content>
+          <h2 class="detalle__titulo">Detalle por capítulos</h2>
+
+          <ion-accordion-group [multiple]="true">
+            <ion-accordion *ngFor="let c of presupuesto.capitulos" [value]="c.codigo">
+              <ion-item slot="header">
+                <ion-label>
+                  <span class="capitulo-codigo">{{ c.codigo }}</span>
+                  <span class="capitulo-nombre">{{ c.nombre }}</span>
+                </ion-label>
+                <span slot="end" class="capitulo-total">{{ c.totalVenta | number:'1.2-2' }} €</span>
+              </ion-item>
+
+              <div slot="content" class="capitulo-lineas">
+                <table class="lineas__tabla">
+                  <thead>
+                    <tr>
+                      <th class="col-codigo">Cód.</th>
+                      <th>Descripción</th>
+                      <th class="num">Cant.</th>
+                      <th class="num">€/ud venta</th>
+                      <th class="num">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let l of c.lineas"
+                        [class.linea--cero]="l.totalVenta === 0">
+                      <td class="col-codigo">{{ l.codigo }}</td>
+                      <td>{{ l.descripcion }}</td>
+                      <td class="num">{{ l.subtotal | number:'1.0-2' }}</td>
+                      <td class="num">{{ l.ventaUnitaria | number:'1.2-2' }}</td>
+                      <td class="num">{{ l.totalVenta | number:'1.2-2' }} €</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+
+          <table class="detalle__tabla detalle__tabla--totales">
+            <tfoot>
+              <tr class="row--total">
+                <td>Total Ejecución Material</td>
+                <td class="num">{{ presupuesto.totalEjecucionMaterial | number:'1.2-2' }} €</td>
+              </tr>
+              <tr>
+                <td>Horas ingeniería (5 %)</td>
+                <td class="num">{{ presupuesto.horasIngenieria | number:'1.2-2' }} €</td>
+              </tr>
+              <tr class="row--total">
+                <td>Total PEM</td>
+                <td class="num">{{ presupuesto.totalPEM | number:'1.2-2' }} €</td>
+              </tr>
+              <tr>
+                <td>GG + BI (19 %)</td>
+                <td class="num">{{ presupuesto.ggbi | number:'1.2-2' }} €</td>
+              </tr>
+              <tr>
+                <td>Imprevistos (5 %)</td>
+                <td class="num">{{ presupuesto.imprevistos | number:'1.2-2' }} €</td>
+              </tr>
+              <tr class="row--contrata">
+                <td>Total Contrata</td>
+                <td class="num">{{ presupuesto.totalContrata | number:'1.2-2' }} €</td>
+              </tr>
+            </tfoot>
+          </table>
+        </ion-card-content>
+      </ion-card>
+
+      <div class="acciones">
+        <ion-button color="medium" fill="outline" (click)="irACostesIndirectos()">
+          <ion-icon name="options-outline" slot="start"></ion-icon>
+          Ver costes indirectos
+        </ion-button>
+        <ion-button
+          color="primary"
+          [disabled]="descargandoPDF"
+          (click)="exportarPDF()">
+          <ng-container *ngIf="!descargandoPDF; else generando">
+            <ion-icon name="document-outline" slot="start"></ion-icon>
+            Exportar PDF
+          </ng-container>
+          <ng-template #generando>
+            <ion-spinner name="dots" slot="start"></ion-spinner>
+            Generando...
+          </ng-template>
+        </ion-button>
+      </div>
+    </ng-container>
+
+  </div>
+</ion-content>

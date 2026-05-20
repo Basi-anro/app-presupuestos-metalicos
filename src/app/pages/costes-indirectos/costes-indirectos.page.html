@@ -1,0 +1,288 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="cash-outline" aria-hidden="true"></ion-icon>
+        Costes indirectos
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+
+    <ng-container *ngIf="!proyecto || !config">
+      <div class="empty-state">
+        <ion-icon name="alert-circle-outline" class="empty-state__icon" aria-hidden="true"></ion-icon>
+        <p class="empty-state__text">No se ha encontrado el proyecto solicitado.</p>
+        <ion-button (click)="volverAHome()" color="primary">
+          Volver al inicio
+        </ion-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="proyecto && config">
+      <ion-card class="datos-generales">
+        <ion-card-content>
+          <h2 class="datos-generales__nombre">{{ proyecto.mediciones.nombre }}</h2>
+          <div class="datos-generales__meta">
+            <span><strong>Plazo:</strong> {{ proyecto.mediciones.plazoMeses }} meses</span>
+            <span><strong>Cliente:</strong> {{ proyecto.mediciones.cliente }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-accordion-group [value]="['personal']" [multiple]="true">
+        <ion-accordion *ngFor="let sec of secciones" [value]="sec.clave">
+          <ion-item slot="header" color="light">
+            <ion-icon [name]="sec.icono" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label>
+              <h3>{{ sec.titulo }}</h3>
+              <p class="seccion__total">
+                Subtotal: {{ totalSeccion(sec.clave) | number:'1.2-2' }} €
+              </p>
+            </ion-label>
+          </ion-item>
+
+          <div slot="content" class="seccion__contenido">
+            <!-- Tablet / desktop: tabla -->
+            <div class="ci-tabla-wrap ci-vista-desktop">
+              <table class="ci-tabla">
+                <thead>
+                  <tr>
+                    <th class="col-concepto">Concepto</th>
+                    <th class="col-num">Nº</th>
+                    <th class="col-num">€/mes</th>
+                    <th class="col-num">Meses</th>
+                    <th class="col-num">Total</th>
+                    <th class="col-toggle">Activo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let c of conceptosDe(sec.clave)"
+                    [class.row--inactivo]="!c.activo">
+                    <td class="col-concepto">{{ c.concepto }}</td>
+                    <td class="col-num">
+                      <input
+                        type="number"
+                        min="0"
+                        [(ngModel)]="c.numero"
+                        [ngModelOptions]="{standalone: true}"
+                        [disabled]="!c.activo" />
+                    </td>
+                    <td class="col-num">
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        [(ngModel)]="c.costeMensual"
+                        [ngModelOptions]="{standalone: true}"
+                        [disabled]="!c.activo" />
+                    </td>
+                    <td class="col-num">
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        [(ngModel)]="c.meses"
+                        [ngModelOptions]="{standalone: true}"
+                        [disabled]="!c.activo" />
+                    </td>
+                    <td class="col-num total">
+                      {{ totalConcepto(c) | number:'1.2-2' }} €
+                    </td>
+                    <td class="col-toggle">
+                      <ion-toggle
+                        [(ngModel)]="c.activo"
+                        [ngModelOptions]="{standalone: true}"
+                        aria-label="Activo">
+                      </ion-toggle>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="4">Subtotal {{ sec.titulo | lowercase }}</td>
+                    <td class="col-num">
+                      <strong>{{ totalSeccion(sec.clave) | number:'1.2-2' }} €</strong>
+                    </td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <!-- Móvil: cards por concepto -->
+            <div class="ci-vista-mobile">
+              <div
+                class="ci-card"
+                *ngFor="let c of conceptosDe(sec.clave)"
+                [class.ci-card--inactivo]="!c.activo">
+                <div class="ci-card__head">
+                  <strong>{{ c.concepto }}</strong>
+                  <ion-toggle
+                    [(ngModel)]="c.activo"
+                    [ngModelOptions]="{standalone: true}"
+                    aria-label="Activo">
+                  </ion-toggle>
+                </div>
+                <div class="ci-card__campos">
+                  <label>
+                    <span>Nº</span>
+                    <input
+                      type="number"
+                      min="0"
+                      [(ngModel)]="c.numero"
+                      [ngModelOptions]="{standalone: true}"
+                      [disabled]="!c.activo" />
+                  </label>
+                  <label>
+                    <span>€/mes</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      [(ngModel)]="c.costeMensual"
+                      [ngModelOptions]="{standalone: true}"
+                      [disabled]="!c.activo" />
+                  </label>
+                  <label>
+                    <span>Meses</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      [(ngModel)]="c.meses"
+                      [ngModelOptions]="{standalone: true}"
+                      [disabled]="!c.activo" />
+                  </label>
+                </div>
+                <div class="ci-card__total">
+                  Total: <strong>{{ totalConcepto(c) | number:'1.2-2' }} €</strong>
+                </div>
+              </div>
+              <div class="ci-card ci-card--subtotal">
+                Subtotal {{ sec.titulo | lowercase }}:
+                <strong>{{ totalSeccion(sec.clave) | number:'1.2-2' }} €</strong>
+              </div>
+            </div>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="proporcionales">
+          <ion-item slot="header" color="light">
+            <ion-icon name="analytics-outline" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label>
+              <h3>CI proporcionales</h3>
+              <p class="seccion__total">
+                Suma: {{ sumaPorcentajes() | number:'1.2-4' }} %
+              </p>
+            </ion-label>
+          </ion-item>
+
+          <div slot="content" class="seccion__contenido">
+            <div class="ci-tabla-wrap">
+              <table class="ci-tabla">
+                <thead>
+                  <tr>
+                    <th class="col-concepto">Concepto</th>
+                    <th class="col-num">% sobre base CD + CI no prop.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-concepto">Seguros</td>
+                    <td class="col-num">
+                      <input type="number" min="0" step="any"
+                        [(ngModel)]="porcentajes.seguros_pct"
+                        [ngModelOptions]="{standalone: true}" />
+                      <span class="unidad">%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-concepto">Control de calidad</td>
+                    <td class="col-num">
+                      <input type="number" min="0" step="any"
+                        [(ngModel)]="porcentajes.controlCalidad_pct"
+                        [ngModelOptions]="{standalone: true}" />
+                      <span class="unidad">%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-concepto">Avales</td>
+                    <td class="col-num">
+                      <input type="number" min="0" step="any"
+                        [(ngModel)]="porcentajes.avales_pct"
+                        [ngModelOptions]="{standalone: true}" />
+                      <span class="unidad">%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-concepto">Ingeniería</td>
+                    <td class="col-num">
+                      <input type="number" min="0" step="any"
+                        [(ngModel)]="porcentajes.ingenieria_pct"
+                        [ngModelOptions]="{standalone: true}" />
+                      <span class="unidad">%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-concepto">Estructura empresa</td>
+                    <td class="col-num">
+                      <input type="number" min="0" step="any"
+                        [(ngModel)]="porcentajes.estructura_pct"
+                        [ngModelOptions]="{standalone: true}" />
+                      <span class="unidad">%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-concepto">Remates y limpieza</td>
+                    <td class="col-num">
+                      <input type="number" min="0" step="any"
+                        [(ngModel)]="porcentajes.rematesLimpieza_pct"
+                        [ngModelOptions]="{standalone: true}" />
+                      <span class="unidad">%</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+
+      <ion-card class="totales glass-card--gold">
+        <ion-card-content>
+          <h3 class="totales__titulo">Totales</h3>
+          <div class="totales__fila">
+            <span>Total CI no proporcional</span>
+            <strong>{{ totalNoProporcional() | number:'1.2-2' }} €</strong>
+          </div>
+          <div class="totales__fila">
+            <span>Suma % proporcionales</span>
+            <strong>{{ sumaPorcentajes() | number:'1.2-4' }} %</strong>
+          </div>
+          <p class="totales__nota">
+            La base de los CI proporcionales (coste directo + CI no proporcional)
+            se calcula al volver a la pantalla de resultado.
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <div class="form-actions">
+        <ion-button color="medium" fill="outline" (click)="cancelar()">
+          Cancelar
+        </ion-button>
+        <ion-button color="primary" (click)="guardar()">
+          Guardar costes indirectos
+        </ion-button>
+      </div>
+    </ng-container>
+
+  </div>
+</ion-content>

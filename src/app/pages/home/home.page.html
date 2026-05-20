@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="cube-outline" aria-hidden="true"></ion-icon>
+        Proyectos
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+
+    <ng-container *ngIf="proyectos().length === 0">
+      <div class="empty-state">
+        <ion-icon name="document-text-outline" class="empty-state__icon" aria-hidden="true"></ion-icon>
+        <p class="empty-state__text">Todavía no has creado ningún proyecto</p>
+        <ion-button routerLink="/proyecto-nuevo" color="primary">
+          Crear mi primer proyecto
+        </ion-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="proyectos().length > 0">
+      <ion-card
+        *ngFor="let p of proyectos()"
+        class="proyecto-card">
+        <ion-card-header>
+          <ion-card-title>{{ p.mediciones.nombre }}</ion-card-title>
+          <ion-card-subtitle>{{ p.mediciones.cliente }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content class="proyecto-card__content">
+          <span class="proyecto-card__fecha">
+            {{ p.mediciones.fecha | date:'dd/MM/yyyy' }}
+          </span>
+
+          <ion-badge *ngIf="!p.presupuesto" color="warning">
+            Pendiente de mediciones
+          </ion-badge>
+          <ion-badge *ngIf="p.presupuesto" color="success">
+            {{ p.presupuesto.totalContrata | number:'1.0-0' }} €
+          </ion-badge>
+        </ion-card-content>
+        <ion-card-content class="proyecto-card__acciones">
+          <ion-button
+            fill="outline"
+            color="primary"
+            size="small"
+            (click)="continuarProyecto(p.id, $event)">
+            <ion-icon name="arrow-forward-outline" slot="start"></ion-icon>
+            Continuar
+          </ion-button>
+          <ion-button
+            fill="outline"
+            color="danger"
+            size="small"
+            (click)="eliminarProyecto(p, $event)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+  </div>
+
+  <ion-fab *ngIf="proyectos().length > 0" slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/proyecto-nuevo" aria-label="Nuevo proyecto">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

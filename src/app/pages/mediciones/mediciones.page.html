@@ -1,0 +1,213 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="toolbar-title">
+        <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
+        Mediciones
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+
+    <ng-container *ngIf="!proyecto">
+      <div class="empty-state">
+        <ion-icon name="alert-circle-outline" class="empty-state__icon" aria-hidden="true"></ion-icon>
+        <p class="empty-state__text">No se ha encontrado el proyecto solicitado.</p>
+        <ion-button (click)="volverAHome()" color="primary">
+          Volver al inicio
+        </ion-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="proyecto && form">
+      <ion-card class="datos-generales">
+        <ion-card-content>
+          <h2 class="datos-generales__nombre">{{ proyecto.mediciones.nombre }}</h2>
+          <div class="datos-generales__meta">
+            <span><strong>Cliente:</strong> {{ proyecto.mediciones.cliente }}</span>
+            <span><strong>Fecha:</strong> {{ proyecto.mediciones.fecha | date:'dd/MM/yyyy' }}</span>
+            <span><strong>Plazo:</strong> {{ proyecto.mediciones.plazoMeses }} meses</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="importado glass-card--gold" *ngIf="elementosImportados.length > 0">
+        <ion-card-content>
+          <div class="importado__header">
+            <ion-icon name="document-attach-outline" aria-hidden="true"></ion-icon>
+            <div class="importado__texto">
+              <h3>Datos importados del plano DXF</h3>
+              <p>Revisa y completa los campos que el plano no pudo detectar.</p>
+            </div>
+          </div>
+          <div class="importado__chips">
+            <ion-chip *ngFor="let el of elementosImportados" color="success">
+              <ion-icon [name]="el.icono" aria-hidden="true"></ion-icon>
+              <ion-label>{{ el.etiqueta }}</ion-label>
+            </ion-chip>
+            <ion-chip *ngIf="superficiePB > 0" color="tertiary">
+              <ion-icon name="square-outline" aria-hidden="true"></ion-icon>
+              <ion-label>{{ superficiePB }} m² PB</ion-label>
+            </ion-chip>
+            <ion-chip *ngIf="ancho > 0" color="warning">
+              <ion-icon name="resize-outline" aria-hidden="true"></ion-icon>
+              <ion-label>{{ ancho }}m × {{ largo }}m</ion-label>
+            </ion-chip>
+            <ion-chip *ngIf="numRampas > 0" color="secondary">
+              <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
+              <ion-label>{{ numRampas }} rampas ({{ anchoRampa }}m × {{ longitudRampa }}m)</ion-label>
+            </ion-chip>
+          </div>
+          <ion-button
+            fill="outline"
+            color="primary"
+            size="small"
+            (click)="revisarClasificacion()">
+            <ion-icon name="git-branch-outline" slot="start"></ion-icon>
+            Revisar clasificación
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card
+        class="aviso-superficie"
+        color="warning"
+        *ngIf="proyectoTieneDXF && form.get('superficiePB_m2')?.value === 0">
+        <ion-card-content>
+          <div class="aviso-superficie__header">
+            <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+            <strong>Faltan datos de superficie</strong>
+          </div>
+          <p>
+            El plano no contiene información de superficie en m². Rellena
+            manualmente "Ancho del aparcamiento" y "Largo del aparcamiento" o
+            "Superficie planta baja" para obtener el €/m².
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <ion-accordion-group [value]="['superficies']" [multiple]="true">
+          <ion-accordion *ngFor="let seccion of secciones" [value]="seccion.value">
+            <ion-item slot="header" color="light">
+              <ion-icon [name]="seccion.icono" slot="start" aria-hidden="true"></ion-icon>
+              <ion-label>
+                <h3>{{ seccion.titulo }}</h3>
+                <p class="seccion__descripcion">{{ seccion.descripcion }}</p>
+              </ion-label>
+            </ion-item>
+
+            <div slot="content" class="seccion__contenido">
+              <ion-list lines="full">
+                <ng-container *ngFor="let campo of seccion.campos">
+                  <ion-item *ngIf="(!campo.tipo || campo.tipo === 'number') && (!campo.visibleCuando || form.get(campo.visibleCuando)?.value)">
+                    <ion-input
+                      [label]="campo.label + (campo.helper ? ' (' + campo.helper + ')' : '')"
+                      labelPlacement="stacked"
+                      type="number"
+                      min="0"
+                      [formControlName]="campo.control">
+                    </ion-input>
+                  </ion-item>
+
+                  <ion-item *ngIf="campo.tipo === 'select'">
+                    <ion-select
+                      [label]="campo.label"
+                      labelPlacement="stacked"
+                      interface="popover"
+                      [formControlName]="campo.control">
+                      <ion-select-option
+                        *ngFor="let op of campo.opciones"
+                        [value]="op.valor">
+                        {{ op.label }}
+                      </ion-select-option>
+                    </ion-select>
+                  </ion-item>
+
+                  <ion-item *ngIf="campo.tipo === 'toggle'" class="instalacion-item">
+                    <div class="instalacion-fila"
+                      [class.instalacion-fila--inactiva]="!form.get(campo.control)?.value">
+                      <div class="instalacion-cabecera">
+                        <ion-label class="instalacion-label">{{ campo.label }}</ion-label>
+                        <ion-toggle
+                          [formControlName]="campo.control"
+                          class="instalacion-toggle">
+                        </ion-toggle>
+                      </div>
+                      <ion-input
+                        *ngIf="campo.precioControl"
+                        class="instalacion-precio"
+                        type="number"
+                        min="0"
+                        step="any"
+                        labelPlacement="stacked"
+                        [label]="'Precio (' + (campo.precioHelper ?? '€') + ')'"
+                        [formControlName]="campo.precioControl">
+                      </ion-input>
+                    </div>
+                  </ion-item>
+
+                  <ion-note
+                    color="danger"
+                    class="error"
+                    *ngIf="(!campo.tipo || campo.tipo === 'number' || campo.tipo === 'select') && (!campo.visibleCuando || form.get(campo.visibleCuando)?.value) && controlOf(campo.control)?.touched && controlOf(campo.control)?.invalid">
+                    <ng-container *ngIf="controlOf(campo.control)?.errors?.['required']">
+                      Campo obligatorio.
+                    </ng-container>
+                    <ng-container *ngIf="controlOf(campo.control)?.errors?.['min']">
+                      No puede ser negativo.
+                    </ng-container>
+                  </ion-note>
+                </ng-container>
+              </ion-list>
+              <div *ngIf="seccion.value === 'pilotes'" class="calculado-auto">
+                <p class="calculado-auto__titulo">Calculado automáticamente</p>
+                <div class="calculado-auto__grid">
+                  <span>Lado corto: <strong>{{ ladoCorto }}</strong></span>
+                  <span>Lado largo: <strong>{{ ladoLargo }}</strong></span>
+                  <span>Perimetrales: <strong>{{ perimetrales }}</strong></span>
+                  <span>Centrales: <strong>{{ centrales }}</strong></span>
+                </div>
+              </div>
+              <div *ngIf="seccion.value === 'varios'" class="calculado-auto">
+                <p class="calculado-auto__titulo">Calculado automáticamente</p>
+                <div class="calculado-auto__grid">
+                  <span>Biondas: <strong>{{ calcBiondas | number:'1.0-1' }} ud</strong></span>
+                  <span>Tramex: <strong>{{ calcTramex | number:'1.0-1' }} m²</strong></span>
+                  <span>Vierteaguas: <strong>{{ calcVierteaguas }} ud</strong></span>
+                  <span>Junta dilatación: <strong>{{ calcJuntaDilatacion }} m</strong></span>
+                </div>
+              </div>
+              <div *ngIf="seccion.value === 'perimetro' && perimetroCalculado > 0" class="calculado-auto">
+                <p class="calculado-auto__titulo">Calculado desde dimensiones</p>
+                <div class="calculado-auto__grid">
+                  <span>Perímetro: <strong>{{ perimetroCalculado }} m</strong></span>
+                </div>
+              </div>
+              <div *ngIf="seccion.value === 'drenaje'" class="calculado-auto">
+                <p class="calculado-auto__titulo">Calculado automáticamente</p>
+                <div class="calculado-auto__grid">
+                  <span>Canalones: <strong>{{ calcCanalones | number:'1.0-1' }} ml</strong></span>
+                  <span>Bajantes: <strong>{{ calcBajantes | number:'1.0-1' }} ml</strong></span>
+                </div>
+              </div>
+            </div>
+          </ion-accordion>
+        </ion-accordion-group>
+
+        <div class="form-actions">
+          <ion-button type="submit" color="primary" [disabled]="form.invalid">
+            Guardar y calcular
+          </ion-button>
+        </div>
+      </form>
+    </ng-container>
+
+  </div>
+</ion-content>

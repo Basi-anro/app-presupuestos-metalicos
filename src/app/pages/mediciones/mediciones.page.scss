@@ -1,0 +1,253 @@
+.toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon { font-size: 22px; }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+  color: rgba(255, 255, 255, 0.45);
+  gap: 20px;
+}
+
+.empty-state__icon {
+  font-size: 96px;
+  opacity: 0.20;
+}
+
+.empty-state__text {
+  font-size: 16px;
+  margin: 0;
+  max-width: 320px;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+/* ── Cabecera del proyecto ─────────────────────────────────── */
+
+.datos-generales {
+  margin: 0 0 14px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.datos-generales__nombre {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.datos-generales__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.50);
+
+  strong { color: rgba(255, 255, 255, 0.80); }
+}
+
+/* ── Card DXF importado (gold glass) ──────────────────────── */
+
+.importado {
+  margin: 0 0 14px;
+  animation: slideInLeft 0.45s ease both 0.08s;
+}
+
+.importado__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  ion-icon {
+    flex: 0 0 auto;
+    font-size: 28px;
+    color: var(--color-gold);
+    filter: drop-shadow(0 0 6px rgba(var(--color-gold-rgb), 0.55));
+  }
+}
+
+.importado__texto h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(var(--color-gold-rgb), 0.95);
+}
+
+.importado__texto p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.importado__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* ── Aviso superficie ─────────────────────────────────────── */
+
+.aviso-superficie {
+  margin: 0 0 14px;
+}
+
+.aviso-superficie__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+
+  ion-icon { font-size: 20px; }
+}
+
+.aviso-superficie p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ── Accordion de secciones ──────────────────────────────── */
+
+ion-accordion-group {
+  display: block;
+  margin-bottom: 16px;
+}
+
+ion-accordion {
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: fadeInUp 0.4s ease both;
+
+  &:nth-child(1) { animation-delay: 0.05s; }
+  &:nth-child(2) { animation-delay: 0.10s; }
+  &:nth-child(3) { animation-delay: 0.15s; }
+  &:nth-child(4) { animation-delay: 0.20s; }
+  &:nth-child(5) { animation-delay: 0.25s; }
+  &:nth-child(6) { animation-delay: 0.30s; }
+}
+
+.seccion__descripcion {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 4px 0 0;
+  white-space: normal;
+}
+
+.seccion__contenido {
+  padding: 8px 0;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.error {
+  display: block;
+  padding: 4px 16px 8px;
+  font-size: 12px;
+  color: var(--ion-color-danger) !important;
+}
+
+/* ── Calculado automáticamente ───────────────────────────── */
+
+.calculado-auto {
+  padding: 12px 16px 10px;
+  background: rgba(var(--color-gold-rgb), 0.07);
+  border-top: 1px solid rgba(var(--color-gold-rgb), 0.20);
+}
+
+.calculado-auto__titulo {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(var(--color-gold-rgb), 0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.calculado-auto__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+
+  strong { color: rgba(var(--color-gold-rgb), 0.95); }
+}
+
+/* ── Botón guardar ────────────────────────────────────────── */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 0 24px;
+
+  ion-button[type="submit"] {
+    --background: linear-gradient(135deg, var(--color-accent) 0%, #1a5ea3 100%);
+    --box-shadow: 0 4px 18px rgba(45, 125, 210, 0.45);
+  }
+}
+
+/* ── Inputs ───────────────────────────────────────────────── */
+
+ion-input {
+  --min-height: 48px;
+}
+
+/* ── Instalaciones toggle ─────────────────────────────────── */
+
+.instalacion-item {
+  --inner-padding-end: 0;
+  --padding-start: 16px;
+}
+
+.instalacion-fila {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  transition: opacity 0.2s ease;
+}
+
+.instalacion-fila--inactiva .instalacion-precio {
+  opacity: 0.40;
+}
+
+.instalacion-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instalacion-label {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.instalacion-precio {
+  --min-height: 44px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  max-width: 220px;
+}
+
+@media (max-width: 575px) {
+  .instalacion-precio  { max-width: 100%; }
+  .form-actions ion-button { width: 100%; }
+}
